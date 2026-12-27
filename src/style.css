@@ -338,7 +338,7 @@ body {
 /* ===== Slider Rows ===== */
 .slider-row {
   display: grid;
-  grid-template-columns: 130px 1fr 120px;
+  grid-template-columns: 150px 1fr 120px;
   align-items: center;
   gap: 12px;
   padding: 5px 0;
@@ -384,7 +384,7 @@ body {
   text-overflow: ellipsis;
 }
 
-.slider-severity[data-severity="0"] { color: #adb5bd; }
+.slider-severity[data-severity="0"] { color: #6c757d; }
 .slider-severity[data-severity="1"] { color: #6c757d; }
 .slider-severity[data-severity="2"] { color: #f39c12; }
 .slider-severity[data-severity="3"] { color: #e67e22; }
@@ -392,7 +392,7 @@ body {
 .slider-severity[data-severity="5"] { color: #c0392b; font-weight: 600; }
 
 /* ===== noUiSlider Overrides ===== */
-.noUi-target {
+.slider-wrap .noUi-target {
   height: 6px;
   border: none;
   background: #e9ecef;
@@ -400,7 +400,7 @@ body {
   box-shadow: none;
 }
 
-.noUi-connect {
+.slider-wrap .noUi-connect {
   border-radius: 3px;
   transition: background-color 0.15s ease;
 }
@@ -675,3 +675,6 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Link back to the research site */
+.home-link { display: inline-block; font-size: 0.85rem; color: var(--primary); margin-bottom: 4px; }

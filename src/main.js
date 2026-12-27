@@ -12,6 +12,9 @@ function onSliderChange() {
 }
 
 function updateAllText() {
+  document.documentElement.lang = getLanguage();
+  document.title = t('title');
+  document.getElementById('home-link').href = `https://hengitystutkimus.fi/${getLanguage()}/tools/`;
   document.getElementById('app-title').textContent = t('title');
   document.getElementById('app-subtitle').textContent = t('subtitle');
   document.getElementById('lang-toggle').textContent = t('ui.languageToggle');
@@ -64,6 +67,9 @@ function init() {
   });
 
   document.getElementById('vas-toggle').addEventListener('click', () => {
+    // The two scales do not convert, so switching starts from zero: ask first.
+    const filled = Object.values(getData()).some((v) => v.some((x) => x > 0));
+    if (filled && !confirm(t('ui.resetConfirm'))) return;
     const newMode = !isClinicalMode();
     setClinicalMode(newMode);
     const vasBtn = document.getElementById('vas-toggle');

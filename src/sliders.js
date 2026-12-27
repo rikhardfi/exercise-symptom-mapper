@@ -121,9 +121,10 @@ function createSliders(container, onChange) {
       row.appendChild(valueRow);
       card.appendChild(row);
 
+      const aria = { 'aria-label': `${t(`symptoms.${key}`)}, ${stageName}` };
       const sliderOpts = clinicalMode
-        ? { start: 0, step: 1, range: { min: 0, max: 100 }, connect: [true, false] }
-        : { start: 0, step: 1, range: { min: 0, max: 5 }, connect: [true, false] };
+        ? { start: 0, step: 1, range: { min: 0, max: 100 }, connect: [true, false], handleAttributes: [aria] }
+        : { start: 0, step: 1, range: { min: 0, max: 5 }, connect: [true, false], handleAttributes: [aria] };
 
       const slider = noUiSlider.create(sliderEl, sliderOpts);
 
@@ -190,6 +191,10 @@ function updateLabels() {
     const stages = t('stages');
     const stagesShort = t('stagesShort');
     el.innerHTML = `<span class="stage-full">${stages[i]}</span><span class="stage-short">${stagesShort[i]}</span>`;
+  });
+
+  sliderInstances.all?.forEach(({ key, stageIndex, slider }) => {
+    slider.target.querySelector('.noUi-handle')?.setAttribute('aria-label', `${t(`symptoms.${key}`)}, ${t('stages')[stageIndex]}`);
   });
 
   // Update VAS anchors

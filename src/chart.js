@@ -208,11 +208,6 @@ function updateChartLabels() {
     chartInstance.data.datasets[i].label = t(`symptoms.${key}`);
   });
 
-  chartInstance.options.scales.y.ticks.callback = (value) => {
-    const labels = t('severity');
-    return labels[value] ?? value;
-  };
-
   chartInstance.update();
 }
 

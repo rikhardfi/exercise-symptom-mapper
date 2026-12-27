@@ -139,7 +139,7 @@ const translations = {
 
 const SYMPTOM_KEYS = ['cough', 'chestTightness', 'breathlessness', 'wheezing', 'mucus'];
 
-let currentLang = 'en';
+let currentLang = new URLSearchParams(location.search).get('lang') === 'fi' ? 'fi' : 'en';
 
 function t(key) {
   const keys = key.split('.');
